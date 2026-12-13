@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hi</title>
+<meta name="claude:search" content="A tiny one-page website that simply says hi. A giant white comic-style speech bubble on a bright tomato-red background holds the word Hi, and tapping it cycles through greetings in other languages. A playful hello-world splash page or greeting poster.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ff5a36,#2b0f09);--ink:light-dark(#1d0f0b,#ffe9e1);--shade:light-dark(#b8341a,#120503);--acc:light-dark(#ffd23f,#ffb238)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px max(5vw,16px)}
+header b{font-weight:800;font-size:24px;letter-spacing:-.5px}
+header span,footer{font-size:14px}
+</style>
+<header><b>hi.</b><span>A very small website</span></header>
+
+<style>
+main{flex:1;display:grid;place-content:center;justify-items:center;padding:8px max(5vw,16px) 24px;text-align:center}
+#b{background:none;border:0;padding:0;cursor:pointer;width:min(100%,660px);border-radius:28px;color:inherit;-webkit-tap-highlight-color:transparent}
+#b:focus-visible{outline:4px solid var(--acc);outline-offset:6px}
+#b svg{display:block;width:100%;height:auto;overflow:visible}
+#b.pop .bub{animation:pop .35s ease}
+.bub{transform-box:fill-box;transform-origin:30% 100%}
+@keyframes pop{40%{transform:scale(1.04) rotate(-1.5deg)}}
+.dot{transform-box:fill-box;transform-origin:center;animation:bob 3s ease-in-out infinite}
+.dot+.dot{animation-delay:-1.4s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+#l{font-weight:600;font-size:20px;margin:18px 0 0}
+main p{margin:0}
+</style>
+<main>
+  <button id="b" type="button" aria-label="Say hi in another language">
+    <svg viewBox="0 0 700 460" role="img" aria-labelledby="w">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset="1" stop-color="#fff1ea"/>
+        </linearGradient>
+        <clipPath id="c"><path id="p" d="M120 60H540Q610 60 610 130V270Q610 340 540 340H260L160 440L180 340H120Q50 340 50 270V130Q50 60 120 60Z"/></clipPath>
+      </defs>
+      <g stroke-linecap="round" stroke-width="9" style="stroke:var(--ink)">
+        <path d="M632 52L664 20"/><path d="M648 86L692 78"/><path d="M612 34L618 2"/>
+      </g>
+      <circle class="dot" cx="656" cy="170" r="15" style="fill:var(--acc)"/>
+      <circle class="dot" cx="680" cy="214" r="9" style="fill:var(--acc)"/>
+      <g class="bub">
+        <use href="#p" transform="translate(16 18)" style="fill:var(--shade)"/>
+        <use href="#p" fill="url(#g)"/>
+        <rect x="0" y="282" width="700" height="200" fill="#ffe3d7" clip-path="url(#c)"/>
+        <use href="#p" fill="none" stroke="#1d0f0b" stroke-width="7" stroke-linejoin="round"/>
+        <text id="w" x="330" y="200" text-anchor="middle" dominant-baseline="central" font-family="Rubik, system-ui, sans-serif" font-weight="800" font-size="200" fill="#1d0f0b">Hi</text>
+      </g>
+    </svg>
+  </button>
+  <p id="l" aria-live="polite">English</p>
+  <p>Tap the bubble to say hi another way.</p>
+</main>
+
+<footer><span>hi.</span><span>© 2026</span></footer>
+
+<script>
+{
+  const g=[["Hi","English"],["Kumusta","Filipino"],["Hola","Spanish"],["Bonjour","French"],["Ciao","Italian"],["Hallo","German"],["Olá","Portuguese"],["Namaste","Hindi"],["Konnichiwa","Japanese"],["Annyeong","Korean"],["Ni hao","Mandarin"],["Jambo","Swahili"],["Aloha","Hawaiian"],["Hej","Swedish"]];
+  let i=0;
+  const b=document.getElementById('b'),w=document.getElementById('w'),l=document.getElementById('l');
+  const fit=()=>{w.setAttribute('font-size',200);const bw=w.getBBox().width;if(bw>470)w.setAttribute('font-size',Math.floor(200*470/bw));};
+  b.addEventListener('click',()=>{
+    i=(i+1)%g.length;
+    w.textContent=g[i][0];
+    l.textContent=g[i][1];
+    fit();
+    b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+  });
+  if(document.fonts)document.fonts.ready.then(fit);
+}
+</script>
+</body>
+</html>
